@@ -1,0 +1,11 @@
+# build output of the plugin contract and the sample plugins
+bin/
+obj/
+TestTools.Plugin.Abstractions/
+design-baseline-metersphere.md
+design-v3.md
+design.md
+metersphere-3.x.zip
+metersphere-3.x
+process.md
+samples/
