@@ -1,0 +1,24 @@
+# Auto-deploy to the intranet server (192.168.1.75) on every push to main.
+# Runs on a self-hosted GitHub Actions runner installed on that server
+# (labels: self-hosted, linux, testtools) — see deploy/README.md.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-testtools
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, linux, testtools]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and deploy
+        run: bash deploy/deploy.sh
+        env:
+          TESTTOOLS_HOME: /opt/testtools

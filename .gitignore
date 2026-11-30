@@ -1,7 +1,7 @@
 # build output of the plugin contract and the sample plugins
 bin/
 obj/
-TestTools.Plugin.Abstractions/
+# TestTools.Plugin.Abstractions/ is required by the API build and must be committed
 design-baseline-metersphere.md
 design-v3.md
 design.md

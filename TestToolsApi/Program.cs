@@ -145,10 +145,18 @@ var app = builder.Build();
 // Connection.RemoteIpAddress is always 127.0.0.1 unless we read the real client IP back
 // out of X-Forwarded-For. Default KnownProxies/KnownNetworks already trust loopback only,
 // so this doesn't open us up to IP spoofing from arbitrary clients.
-app.UseForwardedHeaders(new ForwardedHeadersOptions
+var forwardedOptions = new ForwardedHeadersOptions
 {
   ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
-});
+};
+// In Docker the nginx container is not on loopback; the API is reachable only through it,
+// so deployment sets ForwardedHeaders:TrustAllProxies=true to keep real client IPs.
+if (app.Configuration.GetValue<bool>("ForwardedHeaders:TrustAllProxies"))
+{
+  forwardedOptions.KnownNetworks.Clear();
+  forwardedOptions.KnownProxies.Clear();
+}
+app.UseForwardedHeaders(forwardedOptions);
 
 app.UseSwagger();
 app.UseSwaggerUI();

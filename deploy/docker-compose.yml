@@ -1,0 +1,82 @@
+# TestTools stack: MySQL + API + Web (nginx).
+# Used with:  docker compose -p testtools --env-file /opt/testtools/.env -f deploy/docker-compose.yml up -d
+# Only the web container publishes a host port (WEB_PORT); the API and MySQL stay on
+# the private "testtools" network, so nothing collides with other containers on the host.
+name: testtools
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: testtools-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-TestTools_v2}
+      TZ: ${TZ:-UTC}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      # match Windows MySQL so a dump taken on the dev machine imports with the same table names
+      - --lower-case-table-names=1
+      - --max-allowed-packet=256M
+    volumes:
+      - mysql-data:/var/lib/mysql
+    # Uncomment to reach MySQL from the LAN (pick a free host port):
+    # ports:
+    #   - "${DB_PORT:-13306}:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    networks: [testtools]
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/api.Dockerfile
+    image: testtools-api:latest
+    container_name: testtools-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TZ: ${TZ:-UTC}
+      ConnectionStrings__DefaultConnection: "server=db;port=3306;database=${MYSQL_DATABASE:-TestTools_v2};user=root;password=${MYSQL_ROOT_PASSWORD};"
+      Jwt__Key: ${JWT_KEY:?set JWT_KEY in .env (32+ chars)}
+      Jwt__Issuer: TestToolsApi
+      Jwt__Audience: TestToolsApiUser
+      InitialAdmin__Username: ${INITIAL_ADMIN_USERNAME:-admin}
+      InitialAdmin__Password: ${INITIAL_ADMIN_PASSWORD:?set INITIAL_ADMIN_PASSWORD in .env}
+      SuperAdmin__Enabled: ${SUPERADMIN_ENABLED:-false}
+      SuperAdmin__Username: ${SUPERADMIN_USERNAME:-}
+      SuperAdmin__PasswordHash: ${SUPERADMIN_PASSWORD_HASH:-}
+      # only nginx can reach the API, so trust its X-Forwarded-For (real client IP in audit logs)
+      ForwardedHeaders__TrustAllProxies: "true"
+    volumes:
+      - app-data:/app/data
+    networks: [testtools]
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
+    image: testtools-web:latest
+    container_name: testtools-web
+    restart: unless-stopped
+    depends_on: [api]
+    ports:
+      - "${WEB_PORT:-8088}:80"
+    networks: [testtools]
+
+volumes:
+  mysql-data:
+  app-data:
+
+networks:
+  testtools:
+    name: testtools
