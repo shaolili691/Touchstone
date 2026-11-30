@@ -1,0 +1,43 @@
+@TestToolsApi_HostAddress = http://localhost:5180
+
+GET {{TestToolsApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+### NCR action create
+POST {{TestToolsApi_HostAddress}}/api/Ncr/1/stages/1/actions
+Content-Type: application/json
+
+{
+	"actionNumber": 1,
+	"templateActionId": null,
+	"ownerId": 1,
+	"targetDate": "2026-05-10T00:00:00Z",
+	"closedDate": null,
+	"actionDetails": "Investigate the root cause and collect evidence.",
+	"actionResponse": null,
+	"status": "pending",
+	"sortOrder": 0
+}
+
+### NCR action update
+PUT {{TestToolsApi_HostAddress}}/api/Ncr/1/stages/1/actions/1
+Content-Type: application/json
+
+{
+	"actionNumber": 1,
+	"ownerId": 1,
+	"targetDate": "2026-05-15T00:00:00Z",
+	"closedDate": "2026-05-16T00:00:00Z",
+	"actionDetails": "Updated investigation notes.",
+	"actionResponse": "Corrective action completed.",
+	"status": "Completed"
+}
+
+### NCR action get
+GET {{TestToolsApi_HostAddress}}/api/Ncr/1/stages/1/actions/1
+Accept: application/json
+
+### NCR action delete
+DELETE {{TestToolsApi_HostAddress}}/api/Ncr/1/stages/1/actions/1
+
+###

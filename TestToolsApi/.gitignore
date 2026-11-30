@@ -1,0 +1,8 @@
+.vscode
+bin/
+obj/
+appsettings.json
+*.md
+
+# 附件存储（AttachmentStore）
+data/

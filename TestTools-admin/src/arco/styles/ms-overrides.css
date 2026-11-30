@@ -1,0 +1,745 @@
+/*
+ * TestTools look & feel on top of Arco Design (React).
+ * Written for this project; visual values (sizes, spacing, token usage) follow the MeterSphere 3.x UI
+ * so both products look alike. Colour tokens come from ms-theme.css.
+ */
+
+body {
+  --border-radius-mini: 2px;
+  --border-radius-small: 4px;
+  --border-radius-medium: 6px;
+  --border-radius-large: 12px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: var(--color-text-1);
+  background-color: var(--color-bg-1);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------- shell ---------------- */
+
+.ms-layout { height: 100vh; width: 100%; background: var(--color-bg-1); }
+.ms-navbar {
+  position: fixed; top: 0; left: 0; z-index: 100; width: 100%; height: 56px;
+  display: flex; align-items: center; justify-content: space-between; background: var(--color-bg-1);
+}
+.ms-navbar-brand { display: flex; align-items: center; gap: 6px; width: 200px; padding: 0 16px; flex-shrink: 0; }
+.ms-navbar-brand-logo {
+  width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 15px;
+  background: linear-gradient(135deg, rgb(var(--primary-4)), rgb(var(--primary-6)));
+}
+.ms-navbar-brand-name { font-size: 16px; font-weight: 700; color: rgb(var(--primary-5)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-navbar-center { display: flex; flex: 1; align-items: center; min-width: 0; }
+.ms-navbar-right { display: flex; align-items: center; gap: 8px; padding-right: 16px; list-style: none; margin: 0; }
+.ms-navbar-right .arco-btn-secondary { background: transparent !important; color: var(--color-text-4) !important; }
+.ms-navbar-right .arco-btn-secondary:hover { color: var(--color-text-1) !important; background: var(--color-text-n9) !important; }
+
+.ms-project-select.arco-select { width: 200px !important; flex: none; margin-right: 8px; }
+.ms-project-select .arco-select-view { background: transparent; }
+.ms-project-select .arco-select-view:hover,
+.ms-project-select.arco-select-focused .arco-select-view { background: var(--color-text-n8) !important; }
+
+.ms-sider {
+  position: fixed; top: 0; left: 0; z-index: 99; height: 100%; padding-top: 56px; box-sizing: border-box;
+  background: var(--color-bg-1); transition: width .2s cubic-bezier(.34, .69, .1, 1);
+}
+.ms-content {
+  box-sizing: border-box; height: 100vh; padding-top: 56px; background-color: var(--color-bg-3);
+  /* the react-admin wrapper resets text to 16px / #333; page text uses the same 14px and text colour as the Arco components */
+  font-size: 14px; line-height: 22px; color: var(--color-text-1);
+  transition: padding .2s cubic-bezier(.34, .69, .1, 1);
+}
+.ms-content-scroll { height: calc(100vh - 56px); overflow: auto; padding: 0 16px 16px 0; box-sizing: border-box; }
+.ms-content-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.ms-content-scroll::-webkit-scrollbar-thumb { border-radius: 6px; background: var(--color-text-input-border); }
+
+/* ---------------- left menu ---------------- */
+
+.ms-menu { height: 100%; display: flex; flex-direction: column; }
+.ms-menu .arco-menu { background: transparent; height: 100%; }
+.ms-menu .arco-menu-inner { display: flex; flex-direction: column; padding: 16px !important; box-sizing: border-box; height: 100%; }
+.ms-menu .arco-menu-item,
+.ms-menu .arco-menu-inline-header { margin-bottom: 4px; border-radius: var(--border-radius-medium); color: var(--color-text-1) !important; background: transparent !important; }
+.ms-menu .arco-menu-item:hover,
+.ms-menu .arco-menu-inline-header:hover { background-color: rgb(var(--primary-1)) !important; }
+.ms-menu .arco-menu-icon .arco-icon,
+.ms-menu .arco-menu-item > .arco-icon,
+.ms-menu .arco-menu-inline-header > .arco-icon { color: var(--color-text-4); font-size: 16px; }
+.ms-menu .arco-menu-selected,
+.ms-menu .arco-menu-selected:hover { color: rgb(var(--primary-5)) !important; }
+.ms-menu .arco-menu-item.arco-menu-selected { background-color: rgb(var(--primary-9)) !important; }
+.ms-menu .arco-menu-selected .arco-icon { color: rgb(var(--primary-5)) !important; }
+.ms-menu .arco-menu-inline-header.arco-menu-selected { background: transparent !important; }
+.ms-menu .arco-menu-selected-label { display: none; }
+.ms-menu-spacer { flex: 1; }
+.ms-menu-bottom { border-top: 1px solid var(--color-text-n8); padding: 12px 16px 16px; }
+.ms-menu-user {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--border-radius-medium); cursor: pointer;
+}
+.ms-menu-user:hover { background: rgb(var(--primary-1)); }
+.ms-menu-user-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-1); }
+.ms-sider-collapsed .ms-menu-user-name { display: none; }
+.ms-collapse-btn {
+  position: absolute; top: 72px; right: -12px; z-index: 101; width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  border: 1px solid #fff; color: rgb(var(--primary-5));
+  background: linear-gradient(90deg, rgb(var(--primary-9)) 3.36%, #fff 100%); box-shadow: 0 0 7px rgb(15 0 78 / 9%);
+  opacity: 0; transition: opacity .2s;
+}
+.ms-sider:hover .ms-collapse-btn { opacity: 1; }
+
+/* ---------------- top tabs (second level) ---------------- */
+
+.ms-top-menu.arco-menu { background: transparent; flex: 1; min-width: 0; }
+.ms-top-menu .arco-menu-inner { padding: 12px 16px 12px 0; overflow: hidden; }
+.ms-top-menu .arco-menu-item { background: transparent !important; margin-left: 8px; color: var(--color-text-1); }
+.ms-top-menu .arco-menu-item:first-child { margin-left: 0; }
+.ms-top-menu .arco-menu-item:hover { color: rgb(var(--primary-4)); }
+.ms-top-menu .arco-menu-selected { color: rgb(var(--primary-5)) !important; background-color: var(--color-text-fff) !important; font-weight: 400; }
+.ms-top-menu .arco-menu-selected-label { display: none; }
+
+/* ---------------- card ---------------- */
+
+.ms-card {
+  position: relative; box-sizing: border-box; padding: 24px; border-radius: var(--border-radius-large);
+  background-color: var(--color-text-fff); box-shadow: 0 0 10px rgb(120 56 135 / 5%);
+}
+.ms-card + .ms-card { margin-top: 16px; }
+.ms-card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 16px; }
+.ms-card-title { font-size: 16px; font-weight: 500; color: var(--color-text-1); }
+.ms-card-subtitle { font-size: 12px; color: var(--color-text-4); line-height: 16px; }
+.ms-card-full { min-height: calc(100vh - 72px); }
+.ms-split { display: flex; height: calc(100vh - 72px); }
+.ms-split-left { width: 300px; flex-shrink: 0; border-right: 1px solid var(--color-text-n8); padding: 16px; box-sizing: border-box; overflow: auto; }
+.ms-split-right { flex: 1; min-width: 0; padding: 16px; box-sizing: border-box; overflow: auto; }
+.ms-split-card { padding: 0; }
+
+/* ---------------- arco tweaks ---------------- */
+
+.arco-btn-primary:not(.arco-btn-disabled):not(.arco-btn-status-danger) { background-color: rgb(var(--primary-5)); }
+.arco-btn-primary:not(.arco-btn-disabled):not(.arco-btn-status-danger):hover { background-color: rgb(var(--primary-4)); }
+.arco-btn-secondary:not(.arco-btn-disabled) { color: var(--color-text-1); background-color: var(--color-text-n8); }
+.arco-btn-secondary:not(.arco-btn-disabled):hover { background-color: var(--color-text-input-border); }
+.arco-btn-outline:not(.arco-btn-disabled):not(.arco-btn-status-danger) { border-color: rgb(var(--primary-5)); color: rgb(var(--primary-5)); }
+.arco-btn-text:not(.arco-btn-disabled):not(.arco-btn-status-danger) { color: rgb(var(--primary-5)); }
+.arco-btn-text:not(.arco-btn-disabled):hover { background-color: var(--color-text-n9); }
+.ms-btn-text-secondary.arco-btn-text:not(.arco-btn-disabled) { color: var(--color-text-1); }
+
+.arco-table-container { border-left: none !important; border-right: none !important; border-top: none !important; }
+.arco-table-th { background-color: var(--color-text-fff); color: var(--color-text-3); font-weight: 400; border-color: var(--color-text-n8) !important; }
+.arco-table-td { border-color: var(--color-text-n8) !important; color: var(--color-text-1); }
+.arco-table-tr:hover .arco-table-td { background-color: var(--color-fill-1); }
+.arco-table-pagination { margin-top: 16px; }
+
+.arco-tabs-tab { color: var(--color-text-2); }
+.arco-tabs-tab-active, .arco-tabs-tab-active:hover { color: rgb(var(--primary-5)); }
+.arco-tabs-nav-ink { background-color: rgb(var(--primary-5)); }
+
+.arco-modal { border-radius: var(--border-radius-large); }
+.arco-modal-header { border-bottom: none; padding-top: 8px; }
+.arco-modal-footer { border-top: none; }
+.arco-modal-title { text-align: left; font-weight: 500; }
+
+.arco-tag { border-radius: var(--border-radius-small); }
+.ms-tag-gray.arco-tag { color: var(--color-text-1); background-color: var(--color-text-n8); }
+
+.arco-switch-checked { background-color: rgb(var(--primary-5)); }
+.arco-checkbox-checked .arco-checkbox-mask { background-color: rgb(var(--primary-5)); }
+.arco-radio-checked .arco-radio-mask { border-color: rgb(var(--primary-5)); }
+
+/* batch bar shown under the table when rows are selected */
+.ms-batch-bar { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--color-text-2); }
+
+/* ---------------- permission matrix ---------------- */
+
+.ms-perm-table .arco-table-td { vertical-align: top; }
+.ms-perm-actions { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+
+/* ---------------- group list (left side of user group pages) ---------------- */
+
+.ms-group-section { margin-bottom: 16px; }
+.ms-group-section-title { display: flex; align-items: center; justify-content: space-between; font-weight: 500; color: var(--color-text-1); margin-bottom: 4px; padding: 0 8px; }
+.ms-group-item {
+  display: flex; align-items: center; justify-content: space-between; height: 38px; padding: 0 8px;
+  border-radius: var(--border-radius-small); cursor: pointer; color: var(--color-text-1);
+}
+.ms-group-item:hover { background-color: rgb(var(--primary-1)); }
+.ms-group-item-active, .ms-group-item-active:hover { background-color: rgb(var(--primary-1)); color: rgb(var(--primary-5)); }
+.ms-group-item-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------------- login ---------------- */
+
+.ms-login { display: flex; height: 100vh; width: 100%; background: var(--color-bg-1); }
+.ms-login-banner {
+  flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 48px;
+  background: radial-gradient(circle at 20% 20%, rgb(var(--primary-2)) 0, transparent 45%),
+              radial-gradient(circle at 80% 70%, rgb(var(--primary-3)) 0, transparent 50%),
+              linear-gradient(160deg, rgb(var(--primary-1)), rgb(var(--primary-9)));
+}
+.ms-login-banner-title { font-size: 32px; font-weight: 600; line-height: 44px; color: rgb(var(--primary-6)); }
+.ms-login-banner-sub { margin-top: 8px; font-size: 16px; color: var(--color-text-2); }
+.ms-login-panel { width: 480px; display: flex; align-items: center; justify-content: center; }
+.ms-login-form { width: 400px; padding: 40px; border-radius: var(--border-radius-large); box-shadow: 0 0 10px rgb(120 56 135 / 8%); background: var(--color-text-fff); }
+.ms-login-title { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 600; color: var(--color-text-1); margin-bottom: 4px; }
+.ms-login-subtitle { color: var(--color-text-4); margin-bottom: 32px; }
+.ms-login-lang { position: absolute; top: 16px; right: 16px; }
+
+@media (max-width: 900px) {
+  .ms-login-banner { display: none; }
+  .ms-login-panel { width: 100%; }
+}
+
+/* MUI pages that have not been rebuilt yet sit inside a white card */
+.ms-legacy-page { border-radius: var(--border-radius-large); background: var(--color-text-fff); box-shadow: 0 0 10px rgb(120 56 135 / 5%); min-height: calc(100vh - 72px); }
+
+/* ---------------- test management (R2) ---------------- */
+
+.ms-link { color: rgb(var(--primary-5)); cursor: pointer; }
+.ms-link:hover { color: rgb(var(--primary-4)); }
+.ms-section-title { font-weight: 500; color: var(--color-text-1); margin-bottom: 8px; }
+.ms-module-tree .arco-tree-node { position: relative; }
+.ms-module-tree .arco-tree-node-title { padding-right: 64px; }
+.ms-module-tree .arco-tree-node-selected .arco-tree-node-title,
+.ms-module-tree .arco-tree-node-selected .arco-tree-node-title:hover { color: rgb(var(--primary-5)); background-color: rgb(var(--primary-1)); }
+.ms-module-tree .ms-tree-more { visibility: hidden; }
+.ms-module-tree .arco-tree-node:hover .ms-tree-more { visibility: visible; }
+
+/* ---------------- R2-b ---------------- */
+
+.ms-rich-editor .ql-toolbar.ql-snow { border-color: var(--color-text-input-border); border-radius: var(--border-radius-small) var(--border-radius-small) 0 0; }
+.ms-rich-editor .ql-container.ql-snow { border-color: var(--color-text-input-border); border-radius: 0 0 var(--border-radius-small) var(--border-radius-small); min-height: var(--ms-rich-height, 280px); font-size: 14px; }
+.ms-rich-editor .ql-editor { min-height: var(--ms-rich-height, 280px); }
+.ms-rich-view { line-height: 1.7; word-break: break-word; }
+.ms-rich-view img { max-width: 100%; }
+.ms-rich-view pre { background: var(--color-text-n9); padding: 8px 12px; border-radius: 4px; white-space: pre-wrap; }
+.ms-rich-view blockquote { border-left: 3px solid var(--color-text-input-border); margin: 0; padding-left: 12px; color: var(--color-text-3); }
+.ms-flow-table { border-collapse: collapse; }
+.ms-flow-table th, .ms-flow-table td { border: 1px solid var(--color-text-n8); padding: 8px 14px; text-align: center; white-space: nowrap; }
+.ms-flow-table thead th, .ms-flow-table tbody th { background: var(--color-text-n9); font-weight: 500; }
+/* ---------- R3: API testing ---------- */
+.ms-label { color: var(--color-text-3); font-size: 12px; margin-bottom: 4px; }
+.ms-code-block {
+  margin: 0; padding: 12px; border-radius: var(--border-radius-medium); background: var(--color-text-n9); color: var(--color-text-1);
+  overflow: auto; white-space: pre-wrap; word-break: break-all; max-height: 420px;
+}
+.ms-kv-table { width: 100%; border-collapse: collapse; }
+.ms-kv-table td { padding: 4px 8px; border-bottom: 1px solid var(--color-text-n8); vertical-align: top; word-break: break-all; }
+.ms-kv-table td:first-child { width: 200px; color: var(--color-text-3); }
+.ms-pane { flex: 1; min-width: 0; border: 1px solid var(--color-text-n8); border-radius: 12px; overflow: hidden; background: var(--color-text-fff); }
+.ms-pane-title { padding: 8px 12px; font-weight: 500; background: var(--color-text-n9); border-bottom: 1px solid var(--color-text-n8); }
+.ms-response-box { border: 1px solid var(--color-text-n8); border-radius: 12px; padding: 12px; min-height: 160px; }
+.ms-request-tabs .arco-tabs-content { padding-top: 0; }
+.one-line-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; max-width: 100%; vertical-align: bottom; }
+
+/* ---------- workbench ---------- */
+.ms-wb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ms-wb-card { background: var(--color-text-fff); border-radius: 12px; padding: 24px; min-height: 200px; box-shadow: 0 0 10px rgba(120, 56, 135, 0.05); }
+.ms-wb-card-full { grid-column: span 2; }
+.ms-wb-card-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.ms-wb-card-title { font-size: 16px; font-weight: 500; color: var(--color-text-1); cursor: default; }
+.ms-wb-tile { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--border-radius-medium); background: var(--color-text-n9); min-width: 120px; flex: 1; }
+.ms-wb-tile-icon { display: inline-flex; width: 32px; height: 32px; border-radius: 8px; align-items: center; justify-content: center; font-size: 18px; background: var(--color-text-fff) !important; }
+.ms-wb-sticky { position: sticky; top: 0; z-index: 5; }
+.ms-wb-setting-item { padding: 6px 0; }
+.ms-wb-setting-row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--color-text-n8); border-radius: var(--border-radius-medium); margin-bottom: 8px; }
+@media (max-width: 1100px) { .ms-wb-grid { grid-template-columns: minmax(0, 1fr); } .ms-wb-card-full { grid-column: span 1; } }
+
+/* ---------- case import dialog: Excel / Xmind tabs, hint, drop area ---------- */
+.ms-import-tabs { display: flex; gap: 12px; margin-bottom: 16px; }
+.ms-import-tab {
+  width: 200px; padding: 8px 12px; text-align: left; cursor: pointer; font-size: 14px; color: var(--color-text-2);
+  border: 1px solid var(--color-border-3); border-radius: var(--border-radius-medium); background: var(--color-bg-2);
+}
+.ms-import-tab:hover { border-color: rgb(var(--primary-5)); }
+.ms-import-tab-active { border-color: rgb(var(--primary-5)); color: rgb(var(--primary-6)); background: rgb(var(--primary-1)); }
+.ms-import-hint { margin-bottom: 16px; border: 1px solid rgb(var(--primary-5)); background: rgb(var(--primary-1)); }
+.ms-import-hint .arco-alert-icon { color: rgb(var(--primary-6)); }
+.ms-import-hint .arco-btn-text { padding: 0 4px; }
+.ms-import-modal .arco-upload-trigger-drag, .ms-import-modal .arco-upload { width: 100%; }
+.ms-import-modal .arco-modal-title { text-align: left; font-weight: 600; }
+.ms-import-drop {
+  padding: 36px 16px; text-align: center; cursor: pointer; border-radius: var(--border-radius-medium);
+  border: 1px dashed rgb(var(--primary-5)); background: var(--color-fill-1);
+}
+.ms-import-drop:hover { background: rgb(var(--primary-1)); }
+.ms-import-drop-icon {
+  width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%; background: var(--color-bg-2);
+  display: flex; align-items: center; justify-content: center; font-size: 36px; color: var(--color-text-3);
+}
+.ms-import-drop-title { font-size: 15px; color: var(--color-text-1); }
+.ms-import-drop-sub { margin-top: 6px; font-size: 12px; color: var(--color-text-3); }
+.ms-pane .arco-tabs-content { padding-top: 12px; }
+
+/* ---------- top bar tools (theme, alerts, task centre, help) ---------- */
+.ms-navbar-right { gap: 4px; }
+.ms-navbar-right .arco-badge-number { font-size: 10px; min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px; }
+.ms-nav-popup { width: 260px; padding: 12px; background: var(--color-bg-popup); border-radius: var(--border-radius-medium); box-shadow: 0 4px 10px rgb(0 0 0 / 10%); }
+.ms-nav-popup-title { font-weight: 500; margin-bottom: 8px; }
+/* project settings: grouped side menu (Project / Member Permission) */
+.ms-split-left .arco-menu-group-title { padding-left: 12px !important; color: var(--color-text-4); }
+.ms-split-left .arco-menu-group .arco-menu-item { padding-left: 12px !important; }
+.ms-split-left .arco-menu-group + .arco-menu-group { border-top: 1px solid var(--color-border-2); margin-top: 4px; padding-top: 4px; }
+.ms-nav-popup-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-radius: var(--border-radius-small); cursor: pointer; }
+.ms-nav-popup-row:hover { background: var(--color-fill-2); }
+.ms-kbd { padding: 0 6px; border-radius: 4px; border: 1px solid var(--color-border-2); background: var(--color-fill-2); font-size: 12px; }.ms-nav-count { min-width: 20px; padding: 0 6px; border-radius: 10px; text-align: center; font-size: 12px; background: var(--color-fill-2); color: var(--color-text-3); }
+.ms-nav-count-on { background: rgb(var(--danger-6)); color: #fff; }
+
+/* ---------- dark mode: tokens are in ms-theme.css (baseline palette); only component tweaks here ---------- */
+body[arco-theme='dark'] .ms-menu .arco-menu-item.arco-menu-selected { background: rgb(var(--primary-9)) !important; }
+body[arco-theme='dark'] .ms-card, body[arco-theme='dark'] .ms-wb-card { box-shadow: none; }
+/* ---------- functional case list (baseline layout) ---------- */
+.ms-tree-all {
+  display: flex; align-items: center; justify-content: space-between; height: 38px; padding: 0 4px 0 8px; cursor: pointer;
+  border-radius: var(--border-radius-small); color: var(--color-text-1);
+}
+.ms-tree-all:hover { background: var(--color-fill-2); }
+.ms-tree-all-active, .ms-tree-all-active:hover { background: rgb(var(--primary-1)); color: rgb(var(--primary-6)); }
+.ms-tree-all-name { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-weight: 500; }
+.ms-tree-all-icon { font-size: 16px; color: rgb(var(--primary-6)); }
+.ms-tree-all-count { color: inherit; font-weight: 400; }
+.ms-split-handle { position: relative; width: 0; flex-shrink: 0; z-index: 2; }
+.ms-split-toggle {
+  position: absolute; top: 50%; left: -8px; width: 16px; height: 48px; transform: translateY(-50%); padding: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--color-text-3);
+  border: 1px solid var(--color-border-2); border-radius: 8px; background: var(--color-bg-2);
+}
+.ms-split-toggle:hover { color: rgb(var(--primary-6)); border-color: rgb(var(--primary-5)); }
+.ms-case-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.ms-icon-radio .arco-radio-button { padding: 0 8px; }
+.ms-filter-panel { padding: 16px; margin-bottom: 16px; border-radius: var(--border-radius-medium); background: var(--color-fill-1); }
+.ms-filter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); column-gap: 16px; }
+.ms-filter-grid .arco-form-item { margin-bottom: 12px; display: block; }
+.ms-filter-grid .arco-form-label-item { text-align: left; width: auto; padding-right: 0; margin-bottom: 4px; }
+.ms-filter-grid .arco-form-item-wrapper { width: 100%; }
+.ms-col-settings { width: 260px; max-height: 420px; overflow: auto; }
+.ms-col-settings-title { font-weight: 500; margin-bottom: 4px; }
+.ms-col-settings-hint { font-size: 12px; color: var(--color-text-4); margin-bottom: 6px; }
+.ms-col-settings-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; }
+.ms-drag-handle { cursor: grab; color: var(--color-text-4); font-size: 16px; display: inline-flex; }
+.ms-drag-handle:hover { color: rgb(var(--primary-6)); }
+.arco-table-tr.ms-drop-before > td { box-shadow: inset 0 2px 0 rgb(var(--primary-6)); }
+.arco-table-tr.ms-drop-after > td { box-shadow: inset 0 -2px 0 rgb(var(--primary-6)); }
+.ms-row-ops { display: inline-flex; align-items: center; }
+.ms-row-ops .arco-divider-vertical { margin: 0 2px; }
+.ms-table-empty { display: inline-flex; align-items: center; gap: 2px; color: var(--color-text-4); padding: 8px; }
+.ms-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-select-cell { display: inline-flex; align-items: center; gap: 10px; }
+.ms-drag-handle-off { visibility: hidden; }
+
+/* ---- case review (list / create / detail / one-case review) ---- */
+.ms-result-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--color-text-input-border); box-sizing: border-box; }
+.ms-rule-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; font-size: 12px; line-height: 16px; color: rgb(var(--primary-5)); border: 1px solid rgb(var(--primary-5)); border-radius: 0 999px 999px 0; }
+.ms-pick-cases { display: flex; align-items: center; padding: 12px; background: var(--color-fill-1); border-radius: var(--border-radius-small); color: var(--color-text-2); width: 100%; box-sizing: border-box; }
+.ms-page-footer { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 16px; padding: 16px 0 0; margin-top: 16px; border-top: 1px solid var(--color-text-n8); background: var(--color-bg-2); }
+.ms-review-case-card { display: flex; flex-direction: column; }
+.ms-review-case { display: flex; flex: 1; min-height: 560px; border-top: 1px solid var(--color-text-n8); }
+.ms-review-case-list { width: 356px; flex-shrink: 0; display: flex; flex-direction: column; padding: 16px 16px 16px 0; border-right: 1px solid var(--color-text-n8); box-sizing: border-box; }
+.ms-review-case-item { padding: 8px 12px; margin-bottom: 8px; border: 1px solid var(--color-text-n8); border-radius: var(--border-radius-small); cursor: pointer; }
+.ms-review-case-item:hover { background: var(--color-fill-1); }
+.ms-review-case-item-active { border-color: rgb(var(--primary-5)); background: rgb(var(--primary-1)); }
+.ms-review-case-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ms-review-case-main > .arco-spin { flex: 1; }
+.ms-review-case-main .arco-spin-children { display: flex; flex-direction: column; height: 100%; }
+.ms-review-case-content { flex: 1; overflow: auto; padding: 16px 0 16px 16px; }
+.ms-review-case-box { padding: 16px; background: var(--color-fill-1); border-radius: var(--border-radius-small); margin-bottom: 8px; }
+.ms-review-case-footer { padding: 16px 0 0 16px; border-top: 1px solid var(--color-text-n8); }
+.ms-review-info { display: flex; gap: 16px; padding: 6px 0; }
+.ms-review-info-label { width: 90px; flex-shrink: 0; color: var(--color-text-4); }
+.ms-review-history { padding: 12px 0; border-bottom: 1px solid var(--color-text-n8); }
+
+/* ---- mind map (case / review "xmind" mode) ---- */
+.ms-minder-toolbar { padding-bottom: 12px; border-bottom: 1px solid var(--color-text-n8); }
+.ms-minder-title { font-size: 16px; color: var(--color-text-1); }
+.ms-minder { position: relative; background: var(--color-bg-2); overflow: hidden; }
+.ms-minder:fullscreen { background: var(--color-bg-2); }
+.ms-minder-canvas { position: absolute; inset: 0; overflow: hidden; outline: none; }
+.ms-minder-header { position: absolute; top: 12px; right: 12px; z-index: 3; display: flex; align-items: center; gap: 2px; padding: 4px 8px; background: var(--color-bg-2); border-radius: var(--border-radius-medium); box-shadow: 0 0 10px rgba(0, 0, 0, 0.08); }
+.ms-minder-navigator { position: absolute; left: 12px; bottom: 12px; z-index: 3; display: flex; align-items: center; gap: 2px; padding: 4px 8px; background: var(--color-bg-2); border-radius: var(--border-radius-medium); box-shadow: 0 0 10px rgba(0, 0, 0, 0.08); }
+.ms-minder { --ms-minder-main: 123, 112, 192; --ms-minder-light: 237, 235, 248; }
+body[arco-theme='dark'] .ms-minder { --ms-minder-main: 132, 122, 204; --ms-minder-light: 52, 48, 78; }
+.ms-minder-crumbs { position: absolute; top: 24px; left: 32px; z-index: 3; display: flex; gap: 8px; align-items: center; font-size: 16px; }
+.ms-minder-crumb { color: var(--color-text-4); cursor: pointer; }
+.ms-minder-crumb:hover { color: rgb(var(--primary-6)); }
+.ms-minder-crumb-current { color: rgb(var(--primary-6)); }
+.ms-minder-crumb-sep { color: var(--color-text-4); font-size: 14px; }
+.ms-minder-icon-btn.arco-btn { color: var(--color-text-4); }
+.ms-minder-icon-btn-active.arco-btn, .ms-minder-icon-btn.arco-btn:hover { color: rgb(var(--primary-6)); background: rgb(var(--primary-1)); }
+.ms-minder-float-menu { position: absolute; z-index: 4; display: flex; align-items: center; gap: 2px; padding: 4px; background: var(--color-bg-2); border-radius: var(--border-radius-medium); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); white-space: nowrap; }
+.ms-minder-menu-title { padding: 4px 12px; color: var(--color-text-4); font-size: 12px; }
+.ms-minder-tag { flex-shrink: 0; padding: 0 8px; border-radius: 2px; font-size: 13px; line-height: 24px; white-space: nowrap; }
+.ms-minder-priority { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-right: -2px; border-radius: 50%; color: #fff; font-size: 10px; font-weight: 600; }
+.ms-minder-expander { position: absolute; left: -16px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgb(var(--ms-minder-main)); background: var(--color-bg-2); color: rgb(var(--ms-minder-main)); font-size: 12px; line-height: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.ms-minder-expander:hover { background: rgb(var(--primary-1)); }
+.ms-minder-dot { position: absolute; left: -11px; top: 50%; transform: translateY(-50%); width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--ms-minder-main)); }
+.ms-minder-key { padding: 0 6px; border-radius: 2px; background: var(--color-fill-2); color: var(--color-text-2); font-size: 12px; line-height: 20px; }
+
+/* ---- project management ---- */
+.ms-log-filter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: center; }
+@media (max-width: 1200px) { .ms-log-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ms-form-hint { color: var(--color-text-4); font-size: 12px; margin-top: 4px; }
+.ms-code-area { display: flex; border: 1px solid var(--color-border-2); border-radius: var(--border-radius-small); background: var(--color-fill-1); overflow: hidden; font-family: Menlo, Consolas, "Courier New", monospace; font-size: 13px; line-height: 20px; }
+.ms-code-gutter { flex-shrink: 0; width: 44px; padding: 8px 8px 8px 0; text-align: right; color: var(--color-text-4); background: var(--color-fill-2); overflow: hidden; user-select: none; }
+.ms-code-area textarea { flex: 1; min-width: 0; height: 100%; padding: 8px 10px; border: none; outline: none; resize: none; background: transparent; color: var(--color-text-1); font: inherit; line-height: inherit; white-space: pre; overflow: auto; tab-size: 2; }
+.ms-kv-table .arco-table-td { padding: 4px 8px !important; }
+.ms-processors { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.ms-processors > .arco-btn { align-self: flex-start; }
+.ms-processor-empty { color: var(--color-text-4); padding: 8px 4px; }
+.ms-processor { border: 1px solid var(--color-border-2); border-radius: var(--border-radius-small); }
+.ms-processor-open { border-color: rgb(var(--primary-4)); }
+.ms-processor-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; cursor: pointer; background: var(--color-fill-1); }
+.ms-processor-type { font-weight: 500; }
+.ms-processor-body { padding: 10px; }
+.ms-script-logs { font-family: Menlo, Consolas, monospace; font-size: 12px; background: var(--color-fill-1); border-radius: var(--border-radius-small); padding: 8px; max-height: 260px; overflow: auto; white-space: pre-wrap; }
+.ms-log-level { display: inline-block; min-width: 48px; color: var(--color-text-4); }
+.ms-log-warn { color: rgb(var(--warning-6)); }
+.ms-log-error { color: rgb(var(--danger-6)); }
+.ms-script-result { margin-top: 12px; padding: 12px; border: 1px solid var(--color-border-2); border-radius: var(--border-radius-small); }
+.ms-script-vars { margin: 8px 0 0; font-size: 12px; background: var(--color-fill-1); padding: 8px; border-radius: var(--border-radius-small); }
+.ms-env-list-head { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 4px; padding: 0 8px; color: var(--color-text-3); font-weight: 500; }
+.ms-env-editor .ms-page-footer { position: static; }
+.ms-file-preview-box { display: flex; align-items: center; justify-content: center; min-height: 160px; max-height: 360px; background: var(--color-fill-1); border-radius: var(--border-radius-small); overflow: hidden; }
+.ms-file-preview { max-width: 100%; max-height: 360px; object-fit: contain; }
+.ms-file-icon { flex-direction: column; gap: 8px; color: var(--color-text-3); font-size: 40px; }
+.ms-file-icon span { font-size: 14px; }
+.ms-upload-list { margin-top: 12px; max-height: 240px; overflow: auto; }
+.ms-upload-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid var(--color-border-1); }
+.ms-robot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.ms-robot-desc { color: var(--color-text-2); min-height: 22px; word-break: break-all; }
+.ms-robot-meta { color: var(--color-text-4); font-size: 12px; margin-top: 4px; }
+.ms-msg-edit { display: flex; gap: 24px; }
+.ms-msg-vars { width: 260px; flex-shrink: 0; border-right: 1px solid var(--color-border-2); padding-right: 16px; }
+.ms-msg-var { display: flex; justify-content: space-between; padding: 6px 8px; border-radius: var(--border-radius-small); cursor: pointer; }
+.ms-msg-var:hover { background: rgb(var(--primary-1)); }
+.ms-msg-var code { color: var(--color-text-4); font-size: 12px; }
+.ms-nav-popup-wide { width: 380px; }
+.ms-nav-tabs { display: flex; gap: 16px; padding: 4px 4px 8px; border-bottom: 1px solid var(--color-border-2); margin-bottom: 8px; }
+.ms-nav-tabs span { cursor: pointer; color: var(--color-text-3); padding-bottom: 4px; }
+.ms-nav-tabs span.active { color: rgb(var(--primary-6)); border-bottom: 2px solid rgb(var(--primary-6)); }
+.ms-inbox { max-height: 360px; overflow: auto; }
+.ms-inbox-item { padding: 8px; border-radius: var(--border-radius-small); cursor: pointer; }
+.ms-inbox-item:hover { background: var(--color-fill-1); }
+.ms-inbox-unread .ms-inbox-title span:first-child { font-weight: 600; }
+.ms-inbox-unread .ms-inbox-title span:first-child::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--danger-6)); margin-right: 6px; vertical-align: middle; }
+.ms-inbox-title { display: flex; justify-content: space-between; gap: 8px; }
+.ms-inbox-content { color: var(--color-text-2); margin-top: 2px; word-break: break-all; }
+.ms-inbox-time { color: var(--color-text-4); font-size: 12px; white-space: nowrap; }
+
+/* ---- test plan detail (baseline header: title + actions, executed / pass rate + coloured progress) ---- */
+.ms-plan-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ms-plan-head-title { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.ms-plan-head-name { font-size: 16px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-plan-head-stats { display: flex; align-items: baseline; gap: 48px; margin-top: 16px; flex-wrap: wrap; }
+.ms-plan-stat { display: inline-flex; align-items: baseline; gap: 8px; }
+.ms-plan-stat > span { color: var(--color-text-3); }
+.ms-plan-stat b { font-weight: 500; color: var(--color-text-1); }
+.ms-plan-stat b i { font-style: normal; color: var(--color-text-4); font-weight: 400; }
+.ms-plan-progress { display: flex; gap: 2px; width: 50%; min-width: 280px; height: 8px; margin-top: 12px; overflow: hidden; background: var(--color-text-n8); }
+.ms-plan-progress > div:first-child { border-radius: 0; }
+.ms-tab-count { display: inline-block; margin-left: 6px; padding: 0 8px; min-width: 20px; height: 18px; line-height: 18px; border-radius: 9px; font-size: 12px; text-align: center; color: var(--color-text-3); background: var(--color-text-n8); }
+.arco-tabs-header-title-active .ms-tab-count { color: #fff; background: rgb(var(--primary-6)); }
+.ms-plan-side { width: 260px; flex-shrink: 0; border-right: 1px solid var(--color-text-n8); padding-right: 12px; display: flex; flex-direction: column; gap: 12px; min-height: 420px; }
+.ms-plan-side-switch { display: flex; }
+.ms-plan-side-switch .arco-radio-button { flex: 1; text-align: center; }
+.ms-plan-head-meta { color: var(--color-text-3); font-size: 12px; margin-top: 8px; }
+.ms-report-section-row { padding: 8px; border: 1px solid var(--color-text-n8); border-radius: var(--border-radius-medium); margin-bottom: 8px; }
+
+/* ---- case picker (associate): module rows with check box + "selected/total" ---- */
+.ms-picker-row { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 4px 0 6px; border-radius: var(--border-radius-small); cursor: pointer; }
+.ms-picker-row:hover, .ms-picker-row-active { background-color: rgb(var(--primary-1)); }
+.ms-picker-row-active .ms-picker-row-name { color: rgb(var(--primary-6)); }
+.ms-picker-row-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-picker-count { color: var(--color-text-4); font-size: 12px; white-space: nowrap; }
+.ms-picker-footer { padding-top: 8px; color: var(--color-text-2); border-top: 1px solid var(--color-text-n8); }
+/* plan detail: tab bar inside the header card, tab content as its own card below (baseline) */
+.ms-plan-head-tabs { margin: 16px -4px -20px; }
+.ms-plan-head-tabs .arco-tabs-header-nav::before { display: none; }
+.ms-plan-tabs > .arco-tabs-content { margin-top: 16px; padding: 20px 24px; border-radius: var(--border-radius-large); background-color: var(--color-text-fff); box-shadow: 0 0 10px rgb(120 56 135 / 5%); }
+
+/* ---- test plan › case execution page (baseline "Case detail") ---- */
+.ms-plan-case-page { display: flex; flex-direction: column; gap: 12px; height: calc(100vh - 88px); }
+.ms-plan-case-crumbs { padding: 0 4px; }
+.ms-plan-case-page .ms-review-case { border-top: 0; min-height: 0; height: 100%; }
+.ms-plan-case-page .ms-review-case-list { width: 300px; padding-top: 0; }
+.ms-plan-case-page .ms-review-case-content { padding-top: 0; }
+.ms-plan-case-title { font-weight: 500; margin-bottom: 12px; }
+.ms-exec-result { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ms-plan-case-page [data-testid=plan-case-detail] .ms-section-title { font-weight: 600; color: var(--color-text-1); margin: 16px 0 8px; }
+.ms-plan-case-page [data-testid=plan-case-detail] .ms-section-title:first-child { margin-top: 4px; }
+.ms-plan-case-page [data-testid=plan-case-detail] { color: var(--color-text-2); }
+
+/* ---- dark theme (baseline): bars sit on the page colour, cards one step darker ---- */
+html body[arco-theme='dark'] .ms-layout, html body[arco-theme='dark'] .ms-navbar, html body[arco-theme='dark'] .ms-sider { background: var(--color-text-n9); }
+html body[arco-theme='dark'] .ms-collapse-btn { border-color: var(--color-text-n8); background: var(--color-text-fff); }
+/* segmented switches: track = n8, selected segment = card colour with primary text */
+html body[arco-theme='dark'] .arco-radio-group-type-button { background-color: var(--color-text-n8); }
+html body[arco-theme='dark'] .arco-radio-group-type-button .arco-radio-button:not(.arco-radio-checked) { background-color: transparent; }
+html body[arco-theme='dark'] .arco-radio-group-type-button .arco-radio-button:not(.arco-radio-checked):not(.arco-radio-disabled):hover { background-color: var(--color-text-input-border); }
+html body[arco-theme='dark'] .arco-radio-group-type-button .arco-radio-button.arco-radio-checked { background-color: var(--color-text-fff); color: rgb(var(--primary-5)); }
+/* inputs: card colour with a visible border instead of a filled box */
+html body[arco-theme='dark'] .arco-input-inner-wrapper, html body[arco-theme='dark'] .arco-input, html body[arco-theme='dark'] .arco-select-view,
+html body[arco-theme='dark'] .arco-textarea, html body[arco-theme='dark'] .arco-picker, html body[arco-theme='dark'] .arco-input-tag-view {
+  background-color: var(--color-text-fff); border-color: var(--color-text-input-border);
+}
+html body[arco-theme='dark'] .arco-input-group-wrapper .arco-input-inner-wrapper .arco-input { border: none; }
+
+/* ===== API debug (baseline "接口调试"): side tree, request tab bar, request line, body types ===== */
+.ms-debug-side { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.ms-debug-leaf { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.ms-debug-extra { position: absolute; right: 4px; top: 0; height: 100%; display: inline-flex; align-items: center; gap: 2px; }
+.ms-tree-count { color: var(--color-text-brand); margin-right: 4px; }
+.ms-method-name { font-weight: 500; }
+.ms-req-tabbar { display: flex; align-items: center; gap: 4px; padding: 12px 18px; border-bottom: 1px solid var(--color-text-n8); flex: none; }
+.ms-req-tabs { display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.ms-req-tabs::-webkit-scrollbar { display: none; }
+.ms-req-tab {
+  display: inline-flex; align-items: center; flex: none; height: 32px; padding: 5px 8px; box-sizing: border-box; cursor: pointer; white-space: nowrap;
+  border-radius: var(--border-radius-small); background-color: var(--color-text-n9); color: var(--color-text-1);
+}
+.ms-req-tab-active { background-color: rgb(var(--primary-2)); color: rgb(var(--primary-5)); }
+.ms-req-tab-dot { width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; background: rgb(var(--primary-5)); flex: none; }
+.ms-req-tab-close { margin-left: 8px; font-size: 12px; color: var(--color-text-4); visibility: hidden; }
+.ms-req-tab:hover .ms-req-tab-close, .ms-req-tab-active .ms-req-tab-close { visibility: visible; }
+.ms-req-tab-close:hover { color: var(--color-text-1); }
+.ms-req-tab-btn.arco-btn { color: var(--color-text-4); flex: none; }
+.ms-debug-body { flex: 1; min-height: 0; overflow: auto; padding: 8px 18px 16px; }
+.ms-request-line { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.ms-request-url.arco-input-group-wrapper, .ms-request-url { flex: 1; min-width: 0; display: flex; }
+.ms-request-url .arco-input-group { display: flex; width: 100%; }
+.ms-no-body {
+  display: flex; align-items: center; justify-content: center; height: 100px; border-radius: var(--border-radius-small);
+  background-color: var(--color-text-n9); color: var(--color-text-4);
+}
+html body[arco-theme='dark'] .ms-method-name { --success-7: var(--success-6); --warning-7: var(--warning-6); --link-7: var(--link-6); --primary-7: var(--primary-6); }
+/* outlined grey button (baseline "secondary outline", e.g. the debug page's Save) */
+.arco-btn.ms-btn-outline-secondary, .arco-btn.ms-btn-outline-secondary:hover {
+  background-color: transparent; border: 1px solid var(--color-text-input-border, var(--color-border-3)); color: var(--color-text-1);
+}
+.arco-btn.ms-btn-outline-secondary:hover { border-color: rgb(var(--primary-5)); color: rgb(var(--primary-5)); }
+
+/* ===== System settings (R3-f) ===== */
+/* baseline: disabled users are shown on a grey row */
+.arco-table-tr.ms-row-disabled > .arco-table-td,
+.arco-table-tr.ms-row-disabled:hover > .arco-table-td { background-color: var(--color-text-n8); }
+/* system parameters: header card with tabs, bar titles, description pairs */
+.ms-bar-title { display: inline-flex; align-items: center; gap: 4px; }
+.ms-bar-title::before { content: ''; width: 3px; height: 16px; border-radius: 2px; background: rgb(var(--primary-5)); margin-right: 8px; }
+.ms-param-head-title { padding: 0 0 16px; font-size: 16px; font-weight: 500; color: var(--color-text-1); border-bottom: 1px solid var(--color-text-n8); }
+.ms-param-tabs { padding: 0; margin-bottom: -16px; }
+.ms-param-tabs .arco-tabs-header-nav::before { display: none; }
+.ms-param-tabs .arco-tabs-content { display: none; }
+.ms-desc { display: grid; row-gap: 16px; column-gap: 24px; }
+.ms-desc-item { display: flex; align-items: baseline; gap: 16px; min-width: 0; }
+.ms-desc-label { flex: none; width: 120px; color: var(--color-text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-desc-value { min-width: 0; color: var(--color-text-1); word-break: break-all; }
+.ms-field-label { display: flex; align-items: center; margin-bottom: 8px; color: var(--color-text-1); }
+.ms-state-on, .ms-state-off { display: inline-flex; align-items: center; gap: 6px; }
+.ms-state-on::before, .ms-state-off::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+.ms-state-on::before { background: rgb(var(--success-6)); }
+.ms-state-off::before { background: var(--color-text-4); }
+.ms-pool-footer { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 12px; padding: 16px 0 0; margin-top: 8px; border-top: 1px solid var(--color-text-n8); background: var(--color-text-fff); }
+
+/* System › User › Import user (baseline layout) */
+.ms-uimp-modal .arco-modal-title, .ms-uimp-result .arco-modal-title { text-align: left; font-size: 16px; font-weight: 500; }
+.ms-uimp-tip.arco-alert { margin-bottom: 16px; padding: 10px 16px; border: 1px solid rgb(var(--primary-5)); background: rgb(var(--primary-1)); }
+.ms-uimp-tip .arco-alert-icon .arco-icon { color: rgb(var(--primary-6)); }
+.ms-uimp-tip .arco-alert-content { line-height: 22px; color: var(--color-text-1); }
+.ms-uimp-template.arco-link { margin-left: 16px; padding: 0; color: rgb(var(--primary-6)); }
+.ms-uimp-template.arco-link:hover { background: none; color: rgb(var(--primary-5)); }
+.ms-uimp-drop { width: 100%; }
+.ms-uimp-drop-inner { display: flex; flex-direction: column; align-items: center; padding: 40px 16px 36px; cursor: pointer; border: 1px dashed rgb(var(--primary-5)); border-radius: var(--border-radius-small); background: var(--color-fill-1); transition: border-color .2s; }
+.ms-uimp-drop-inner:hover, .ms-uimp-drop .arco-upload-drag-active .ms-uimp-drop-inner { border-color: rgb(var(--primary-6)); }
+.ms-uimp-drop-icon { display: flex; align-items: center; justify-content: center; width: 80px; height: 80px; margin-bottom: 24px; border-radius: 50%; background: var(--color-bg-2); color: var(--color-text-3); font-size: 40px; }
+.ms-uimp-drop-text { color: var(--color-text-1); font-size: 16px; margin-bottom: 4px; }
+.ms-uimp-sub { color: var(--color-text-4); font-size: 12px; line-height: 20px; }
+.ms-uimp-drop .ms-uimp-sub { font-size: 14px; }
+.ms-uimp-file { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--color-border-2); border-radius: 4px; }
+.ms-uimp-file-icon { display: flex; color: rgb(var(--success-6)); font-size: 28px; }
+.ms-uimp-file-info { flex: 1; min-width: 0; }
+.ms-uimp-file-name { color: var(--color-text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-uimp-success { display: flex; flex-direction: column; align-items: center; padding: 8px 0; }
+.ms-uimp-success > .arco-icon { font-size: 40px; color: rgb(var(--success-6)); margin-bottom: 12px; }
+.ms-uimp-success-title { color: var(--color-text-1); font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+.ms-uimp-partial { color: var(--color-text-1); line-height: 22px; }
+.ms-uimp-fail-num { margin: 0 2px; color: rgb(var(--danger-6)); }
+.ms-uimp-result .arco-modal-footer .ms-uimp-return { color: var(--color-text-1); }
+.ms-uimp-errors { width: 400px; }
+.ms-uimp-errors-head { color: var(--color-text-1); margin-bottom: 8px; }
+.ms-uimp-errors-head span { margin-left: 4px; color: var(--color-text-4); }
+.ms-uimp-errors-list { max-height: 280px; overflow: auto; color: var(--color-text-2); font-size: 12px; line-height: 22px; }
+
+/* System › Log (baseline log cards) */
+.ms-syslog { display: flex; flex-direction: column; gap: 16px; }
+.ms-syslog-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; align-items: center; }
+.ms-syslog-filter .arco-select-view, .ms-syslog-filter .arco-picker, .ms-syslog-filter .arco-input-inner-wrapper, .ms-syslog-filter .arco-tree-select-view { min-height: 32px; }
+.ms-syslog-actions { grid-column: 1 / -1; display: flex; gap: 12px; }
+.ms-syslog .arco-table .arco-link { padding: 0; color: rgb(var(--primary-6)); }
+.ms-syslog .arco-table .arco-link:hover { background: none; color: rgb(var(--primary-5)); }
+.ms-syslog-title { color: var(--color-text-1); font-size: 14px; font-weight: 500; margin-bottom: 12px; }
+@media (max-width: 900px) { .ms-syslog-filter { grid-template-columns: minmax(0, 1fr); } }
+/* System › Plugin › Upload plugin (baseline layout) */
+.ms-plugin-form .arco-form-item { margin-bottom: 16px; }
+.ms-plugin-name-item .arco-form-label-item { width: 100%; }
+.ms-plugin-name-item .arco-form-label-item > label { display: block; width: 100%; }
+.ms-plugin-name-label { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.ms-plugin-more-link.arco-link { padding: 0; color: rgb(var(--primary-6)); font-weight: normal; }
+.ms-plugin-more-link.arco-link:hover { background: none; color: rgb(var(--primary-5)); }
+.ms-plugin-more { max-width: 360px; color: var(--color-text-2); font-size: 12px; line-height: 20px; }
+.ms-plugin-help { margin-left: 4px; color: var(--color-text-4); vertical-align: -2px; }
+.ms-plugin-upload-footer { display: flex; justify-content: space-between; align-items: center; }
+.ms-plugin-status { display: flex; align-items: center; gap: 8px; color: var(--color-text-1); }
+.ms-plugin-status .ms-plugin-help { margin-left: 0; }
+.ms-plugin-upload .ms-btn-light { background: var(--color-fill-2); color: var(--color-text-1); border-color: transparent; }
+.ms-plugin-upload .ms-btn-light:hover { background: var(--color-fill-2); }
+.ms-plugin-upload .ms-btn-light.arco-btn-disabled, .ms-plugin-upload .ms-btn-light.arco-btn-disabled:hover { background: var(--color-fill-2) !important; color: var(--color-text-4) !important; border-color: transparent !important; }
+.ms-uimp-drop-inner { text-align: center; }
+.ms-plugin-file-icon { color: var(--color-text-3); }
+
+/* Test plan report detail (baseline layout) */
+.ms-rp-page { display: flex; flex-direction: column; gap: 12px; }
+.ms-rp-crumb { padding: 0 4px; }
+.ms-rp-crumb .ms-link { color: var(--color-text-4); }
+.ms-rp-crumb .ms-link:hover { color: rgb(var(--primary-6)); }
+.ms-report { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.ms-rp-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 24px; border-radius: var(--border-radius-large, 12px); background: var(--color-bg-2); }
+.ms-rp-name { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 16px; font-weight: 500; color: var(--color-text-1); }
+.ms-rp-name > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-rp-head-right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+.ms-rp-time { color: var(--color-text-1); white-space: nowrap; }
+.ms-rp-muted { color: var(--color-text-4); }
+.ms-rp-action.arco-btn-text { color: var(--color-text-1); padding: 0 4px; }
+.ms-rp-action.arco-btn-text:hover { color: rgb(var(--primary-6)); background: none; }
+.ms-rp-analysis { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 4px; }
+.ms-rp-card { flex: 0 0 auto; padding: 24px; border-radius: var(--border-radius-large, 12px); background: var(--color-bg-2); }
+.ms-rp-card-report { width: 340px; }
+.ms-rp-card-exec { width: 430px; }
+.ms-rp-card-case { width: 480px; }
+.ms-rp-card-title { margin-bottom: 20px; font-size: 14px; font-weight: 500; color: var(--color-text-1); }
+.ms-rp-metrics { display: flex; flex-direction: column; gap: 12px; }
+.ms-rp-metric { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 6px; background: var(--color-fill-1); }
+.ms-rp-metric-icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 4px; background: rgb(var(--success-6)); color: #fff; font-size: 16px; }
+.ms-rp-metric-icon.is-danger { background: rgb(var(--danger-6)); }
+.ms-rp-metric-label { flex: 1; color: var(--color-text-1); }
+.ms-rp-metric-value { font-size: 16px; color: var(--color-text-1); }
+.ms-rp-unit { margin-left: 4px; font-size: 12px; color: var(--color-text-4); }
+.ms-rp-exec { display: flex; align-items: center; gap: 28px; }
+.ms-rp-donut-label { font-size: 12px; color: var(--color-text-2); }
+.ms-rp-donut-value { font-size: 20px; font-weight: 500; color: var(--color-text-1); }
+.ms-rp-donut-value.is-small { font-size: 16px; }
+.ms-rp-legend { display: grid; grid-template-columns: auto auto auto; column-gap: 24px; row-gap: 14px; align-items: center; }
+.ms-rp-legend-name { display: inline-flex; align-items: center; gap: 6px; color: var(--color-text-4); white-space: nowrap; }
+.ms-rp-legend-name i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.ms-rp-legend-count { text-align: center; color: var(--color-text-1); }
+.ms-rp-legend-pct { text-align: right; color: var(--color-text-1); }
+.ms-rp-case { display: flex; align-items: center; gap: 24px; }
+.ms-rp-bars { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ms-rp-bar-head { display: flex; justify-content: space-between; margin-bottom: 4px; color: var(--color-text-1); }
+.ms-rp-bar-name { color: var(--color-text-4); margin-right: 8px; }
+.ms-rp-bar-track { height: 6px; border-radius: 3px; background: var(--color-fill-2); overflow: hidden; }
+.ms-rp-bar-track > div { height: 100%; border-radius: 3px; }
+.ms-rp-summary-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+/* Export PDF page (new tab, no menus): fixed export width like the baseline */
+.ms-rp-export-page { min-height: 100vh; padding: 16px; background: var(--color-fill-2); overflow-x: auto; }
+.ms-rp-export-box .ms-report { padding: 16px; background: var(--color-fill-2); }
+.ms-rp-export-box { width: 1190px; margin: 0 auto; }
+.ms-report-export .ms-rp-analysis { flex-wrap: wrap; overflow: visible; }
+.ms-report-export .ms-rp-card-report, .ms-report-export .ms-rp-card-exec { flex: 1 1 0; width: auto; }
+.ms-report-export .ms-rp-card-case { flex: 1 1 calc(50% - 8px); width: auto; }
+
+/* Workbench overview cards (baseline headerCard / threshold card / chart tooltip) */
+.ms-wb-mtiles { display: flex; gap: 16px; }
+.ms-wb-mtile { flex: 1; min-width: 0; padding: 16px; border: 1px solid var(--color-text-n8); border-radius: 4px; }
+.ms-wb-mtile-title { display: flex; align-items: center; gap: 8px; color: var(--color-text-1); white-space: nowrap; overflow: hidden; }
+.ms-wb-mtile-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; color: var(--color-text-fff); font-size: 12px; }
+.ms-wb-mtile-number { margin-left: 28px; font-size: 20px; font-weight: 500; color: var(--color-text-1); }
+.ms-wb-nodata { display: flex; align-items: center; justify-content: center; height: 78px; border-radius: 4px; background: var(--color-fill-1); color: var(--color-text-4); }
+.ms-wb-selected { color: var(--color-text-4); white-space: nowrap; }
+.ms-wb-selected span { color: rgb(var(--link-6)); }
+.ms-wb-select-all { padding: 6px 12px; border-bottom: 1px solid var(--color-border-1); }
+.ms-wb-plan-head { display: flex; align-items: center; gap: 16px; margin: 16px 0; }
+.ms-wb-plan-path { display: inline-block; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+.ms-wb-threshold { display: flex; align-items: center; gap: 12px; width: 34%; height: 78px; padding-right: 8px; border: 1px solid var(--color-text-n8); border-radius: 4px; flex-shrink: 0; }
+.ms-wb-threshold-main { flex: 1; min-width: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 6px; }
+.ms-wb-threshold-name { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 14px; color: var(--color-text-1); }
+.ms-wb-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ms-wb-threshold-row { display: flex; align-items: center; gap: 4px; }
+.ms-wb-progress { position: relative; flex: 1; height: 10px; border-radius: 3px; background: var(--color-text-n8); }
+.ms-wb-progress-bar { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+.ms-wb-progress-threshold { position: absolute; top: -2px; width: 2px; height: 14px; border-radius: 2px; background: rgb(var(--success-6)); }
+.ms-wb-threshold-text { flex-shrink: 0; font-size: 10px; color: rgb(var(--success-6)); }
+.ms-wb-ring-label { font-size: 10px; color: var(--color-text-4); white-space: nowrap; }
+.ms-wb-ring-value { font-size: 14px; font-weight: 600; color: var(--color-text-1); }
+.ms-wb-tip { min-width: 186px; max-height: 236px; overflow-y: auto; padding: 16px; border-radius: 4px; background: var(--color-bg-5); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; gap: 8px; }
+.ms-wb-tip-title { color: var(--color-text-1); font-weight: 500; }
+.ms-wb-tip-row { display: flex; justify-content: space-between; gap: 16px; color: var(--color-text-2); }
+.ms-wb-tip-row b { color: var(--color-text-1); font-weight: 600; }
+.ms-wb-tip-name { display: inline-flex; align-items: center; gap: 8px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-wb-tip-name i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+
+/* Page settings (System parameter › Page settings) applied to the login page and the navbar */
+.ms-login-banner.has-image { background: var(--color-fill-2) center / cover no-repeat; }
+.ms-login-logo-img { height: 32px; max-width: 160px; object-fit: contain; }
+.ms-navbar-brand-img { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; }
+/* Page settings tab */
+.ms-ps-body { display: flex; gap: 24px; align-items: flex-start; }
+.ms-ps-preview { flex: 1; min-width: 0; }
+.ms-ps-preview-label { margin-bottom: 8px; color: var(--color-text-1); font-weight: 500; }
+.ms-ps-browser { border: 1px solid var(--color-text-n8); border-radius: 6px; overflow: hidden; background: var(--color-fill-1); }
+.ms-ps-browser-tab { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: var(--color-fill-2); color: var(--color-text-2); font-size: 12px; }
+.ms-ps-browser-tab img { width: 16px; height: 16px; object-fit: contain; }
+.ms-ps-dot { width: 12px; height: 12px; border-radius: 3px; background: rgb(var(--primary-5)); }
+.ms-ps-login { display: flex; height: 320px; }
+.ms-ps-login-banner { flex: 1; display: flex; align-items: flex-end; padding: 16px; background: linear-gradient(160deg, rgb(var(--primary-1)), rgb(var(--primary-7))) center / cover no-repeat; }
+.ms-ps-login-banner[style] { background-color: var(--color-fill-2); background-size: cover; background-position: center; }
+.ms-ps-login-banner-text { color: rgb(var(--primary-6)); font-size: 16px; font-weight: 600; }
+.ms-ps-login-panel { width: 42%; display: flex; flex-direction: column; justify-content: center; padding: 0 24px; background: var(--color-bg-2); }
+.ms-ps-login-title { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 600; color: var(--color-text-1); }
+.ms-ps-login-title .ms-navbar-brand-logo { width: 22px; height: 22px; font-size: 12px; border-radius: 6px; }
+.ms-ps-login-logo { height: 22px; max-width: 100px; object-fit: contain; }
+.ms-ps-login-slogan { margin: 4px 0 16px; color: var(--color-text-4); font-size: 12px; }
+.ms-ps-fake-input { height: 28px; margin-bottom: 10px; padding: 0 8px; display: flex; align-items: center; border-radius: 4px; background: var(--color-fill-2); color: var(--color-text-4); }
+.ms-ps-fake-btn { height: 28px; border-radius: 4px; background: rgb(var(--primary-6)); color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.ms-ps-platform { height: 220px; display: flex; flex-direction: column; }
+.ms-ps-platform-bar { display: flex; align-items: center; gap: 16px; height: 44px; padding: 0 12px; background: var(--color-bg-2); border-bottom: 1px solid var(--color-text-n8); }
+.ms-ps-platform-brand { display: flex; align-items: center; gap: 6px; width: 150px; font-weight: 600; color: var(--color-text-1); }
+.ms-ps-platform-brand .ms-navbar-brand-logo { width: 22px; height: 22px; font-size: 12px; border-radius: 6px; }
+.ms-ps-platform-logo { width: 22px; height: 22px; object-fit: contain; }
+.ms-ps-platform-main { flex: 1; display: flex; }
+.ms-ps-platform-side { width: 150px; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--color-bg-2); }
+.ms-ps-platform-content { flex: 1; margin: 12px; border-radius: 6px; background: var(--color-bg-2); }
+.ms-ps-skeleton { display: inline-block; height: 10px; border-radius: 4px; background: var(--color-fill-3); }
+.ms-ps-platform-side .ms-ps-skeleton { width: 100%; }
+.ms-ps-form { width: 400px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px; }
+.ms-ps-field { display: flex; flex-direction: column; gap: 6px; }
+.ms-ps-field-head { display: flex; align-items: center; gap: 8px; }
+.ms-ps-field-label { color: var(--color-text-1); }
+.ms-ps-image-row { display: flex; align-items: center; gap: 12px; }
+.ms-ps-thumb { width: 64px; height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 1px dashed var(--color-text-n8); border-radius: 4px; background: var(--color-fill-1); overflow: hidden; }
+.ms-ps-thumb.is-wide { width: 112px; }
+.ms-ps-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.ms-ps-thumb-default { color: var(--color-text-4); font-size: 12px; }
+.ms-ps-image-actions { display: flex; align-items: center; gap: 4px; }
+.ms-ps-tip { color: var(--color-text-4); font-size: 12px; line-height: 18px; }
+.ms-ps-footer { position: sticky; bottom: 0; z-index: 2; display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding: 12px 24px; background: var(--color-bg-2); box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.06); border-radius: var(--border-radius-large) var(--border-radius-large) 0 0; }
+@media (max-width: 1100px) { .ms-ps-body { flex-direction: column; } .ms-ps-form { width: 100%; } }
+/* select-all: "All" instead of the tags (baseline ms-select-inner-all) */
+.ms-select-all-text { padding: 0 4px; color: var(--color-text-1); }
+
+/* test plan overview: the plan picker is a white bordered box (baseline MsCascader) */
+.ms-wb-plan-cascader.arco-cascader .arco-cascader-view, [data-testid=wb-plan-cascader] .arco-cascader-view { background: var(--color-bg-2); border: 1px solid var(--color-text-n8); }
+
+/* page settings: the thumbnail itself picks the file; "Replace image" shows on hover */
+.ms-ps-thumb.is-clickable { position: relative; cursor: pointer; transition: border-color 0.2s; }
+.ms-ps-thumb.is-clickable:hover, .ms-ps-thumb.is-clickable:focus-visible { border-color: rgb(var(--primary-5)); outline: none; }
+.ms-ps-thumb-mask { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.45); color: #fff; font-size: 12px; opacity: 0; transition: opacity 0.2s; }
+.ms-ps-thumb.is-clickable:hover .ms-ps-thumb-mask, .ms-ps-thumb.is-clickable:focus-visible .ms-ps-thumb-mask { opacity: 1; }
+
+.ms-ps-login-copyright { margin-top: 12px; text-align: center; color: var(--color-text-4); font-size: 10px; }
+
+/* Create / update project (baseline addProjectModal) */
+.ms-project-modal .arco-modal-title { text-align: left; font-size: 16px; font-weight: 500; }
+.ms-project-form .arco-form-item { margin-bottom: 16px; }
+.ms-project-modal-footer { display: flex; justify-content: space-between; align-items: center; }
+.ms-project-modal-status { display: flex; align-items: center; gap: 8px; color: var(--color-text-1); }
